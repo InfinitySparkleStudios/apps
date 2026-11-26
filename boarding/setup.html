@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Set up your own dog boarding booking app in 15 minutes. Your first month free, no setup fees.">
+<meta name="description" content="Set up your own dog boarding booking app in 15 minutes. Your first 2 months free, no setup fees.">
 <meta name="theme-color" content="#1E5B8C">
 <title>Set up your booking app</title>
 <link rel="icon" type="image/png" href="icons/favicon.png">
@@ -47,7 +47,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center}
   <header style="display:flex;flex-direction:column;gap:8px">
     <p class="lead" style="font-size:.85rem">Infinity Sparkle Studios · Personalized Apps</p>
     <h1>Set up your own booking app</h1>
-    <p class="lead">About 15 minutes – do it yourself, or we set it up with you. <b class="freeText">Your first month is free</b>; after that only your monthly plan – no registration or setup fees. Your clients' bookings, payments and photos are kept in a Google Sheet in <b>your own Google account</b>.</p>
+    <p class="lead">About 15 minutes – do it yourself, or we set it up with you. <b class="freeText">Your first 2 months are free</b>; after that only your monthly plan – no registration or setup fees. Your clients' bookings, payments and photos are kept in a Google Sheet in <b>your own Google account</b>.</p>
   </header>
 
   <div class="note" id="phoneNote" hidden>
@@ -167,10 +167,10 @@ function fmtDate(x){ if(!x) return freeUntil(); const d=new Date(x+"T12:00:00");
 function save(){ try { localStorage.setItem("iss-setup", JSON.stringify(ST)); } catch (e) {} }
 const help = () => !!document.querySelector('input[name="how"][value="help"]:checked');
 const appUrl = () => `${APP_BASE}?b=${ST.slug}`;
-/* every new boarder: first month free from the day they sign up */
-function freeUntil(){ const d=new Date(); d.setHours(12,0,0,0); const day=d.getDate(); d.setMonth(d.getMonth()+1); if(d.getDate()<day) d.setDate(0);
+/* every new boarder: first 2 months free from the day they sign up */
+function freeUntil(){ const d=new Date(); d.setHours(12,0,0,0); const day=d.getDate(); d.setMonth(d.getMonth()+2); if(d.getDate()<day) d.setDate(0);
   return d.toLocaleDateString("en-ZA",{day:"numeric",month:"long",year:"numeric"}); }
-document.querySelectorAll(".freeText").forEach(el => { el.textContent = "free for your first month, until " + freeUntil(); if (el.tagName === "B") el.textContent = el.textContent[0].toUpperCase() + el.textContent.slice(1); });
+document.querySelectorAll(".freeText").forEach(el => { el.textContent = "free for your first 2 months, until " + freeUntil(); if (el.tagName === "B") el.textContent = el.textContent[0].toUpperCase() + el.textContent.slice(1); });
 
 function slugify(x){ return String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 18); }
 $("biz").addEventListener("input", () => { if (!$("slug").dataset.touched) $("slug").value = slugify(v("biz")); prevSlug(); });
